@@ -64,8 +64,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   if (!mounted || pelanggan == null) {
     return;
   }
-    Navigator.push(
-    context,
+    Navigator.push( context,
 
     MaterialPageRoute(
       builder: (context) => TransactionScreen(

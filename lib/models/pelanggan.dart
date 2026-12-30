@@ -13,7 +13,7 @@ class Pelanggan {
 
   String get kontak {
     return nomorWhatsApp.isEmpty
-        ? 'Tanpa nomor WhatsApp'
+        ? 'Tanpa nomor WhatsApp yang tersedia'
         : nomorWhatsApp;
   }
 }

@@ -43,7 +43,7 @@ class _AddCustomerScreenState extends State<AddCustomerScreen> {
       alamat: alamat.isEmpty ? null : alamat,
     );
 
-    Navigator.pop(context, pelangganBaru); 
+    Navigator.pop(context, pelangganBaru);  // Mengembalikan data pelanggan baru ke layar sebelumnya.
      
   }
 
