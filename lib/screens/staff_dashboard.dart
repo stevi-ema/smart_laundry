@@ -35,7 +35,7 @@ class StaffDashboard extends StatelessWidget {
     return Column(
       children: [
         const DashboardHeader(
-          nama: 'Siti',
+          nama: 'Stevi Ema W.',
           role: 'Staff', 
                   ),
         Expanded(

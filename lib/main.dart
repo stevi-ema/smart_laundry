@@ -1,10 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'providers/transaction_provider.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
 void main() {
-  runApp(const MyApp());
+  //runApp(const MyApp());
+  runApp(ChangeNotifierProvider(
+    create: (context) => TransactionProvider(),
+    child: const SmartLaundry(),
+  ));
+}
+
+class SmartLaundry extends StatelessWidget {
+  const SmartLaundry({super.key});
+
+  @override 
+  Widget build(BuildContext context) {
+     return MaterialApp(
+      debugShowCheckedModeBanner: false,
+
+      title: 'SmartLaundry',
+
+      theme: AppTheme.lightTheme,
+
+      home: const WelcomeScreen(),
+    );
+  }
 }
 
 class MyApp extends StatelessWidget {

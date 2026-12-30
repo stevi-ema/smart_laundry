@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/pelanggan.dart';
+import '../providers/transaction_provider.dart';
 import 'customer_screen.dart';
 import 'owner_dashboard.dart';
 import 'staff_dashboard.dart';
@@ -51,30 +53,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
   int selectedIndex = 0;
 
   Future<void> transaksiBaru() async {
-  final pelanggan =
-      await Navigator.push<Pelanggan>(
-    context,
+    final pelanggan = await Navigator.push<Pelanggan>(
+      context,
 
-    MaterialPageRoute(
-      builder: (context) => CustomerScreen(daftarPelanggan: daftarPelanggan,
+      MaterialPageRoute(
+        builder: (context) => CustomerScreen(
+          daftarPelanggan: daftarPelanggan,
+        ),
       ),
-    ),
-  );
+    );
 
-  if (!mounted || pelanggan == null) {
-    return;
+    if (!mounted || pelanggan == null) return;
+
+    final provider = context.read<TransactionProvider>();
+
+    provider.reset();
+
+    provider.pilihPelanggan(pelanggan);
+    
+    Navigator.push(
+      context,
+
+      MaterialPageRoute(
+        builder: (context) => TransactionScreen( 
+              pelanggan: pelanggan,
+
+          daftarPelanggan: daftarPelanggan,
+        ),
+      ),
+    );
   }
-    Navigator.push( context,
-
-    MaterialPageRoute(
-      builder: (context) => TransactionScreen(
-        pelanggan: pelanggan,
-        daftarPelanggan: daftarPelanggan,
-      ),
-    ),
-  );
-}
-
 
 
   @override

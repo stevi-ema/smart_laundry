@@ -12,8 +12,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   bool notifications = true;
-  String name = 'Siti Amelia';
-  String phone = '0812 3456 7890';
+  String name = 'Stevi Ema W.';
+  String phone = '085743439096';
 
   Future<void> editProfile() async {
     final form = GlobalKey<FormState>();
@@ -284,7 +284,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Icon(Icons.mail_outline, size: 15, color: Colors.white),
                   Text(
-                    'siti@smartlaundry.id',
+                    'stevi@gmail.com',
                     style: TextStyle(fontSize: 11, color: Colors.white),
                   ),
                 ],
